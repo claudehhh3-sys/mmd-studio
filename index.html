@@ -1,0 +1,108 @@
+<!doctype html><html lang="vi"><!--
+===== LỜI NHẮN CỦA CHỦ DỰ ÁN CHO AI TIẾP THEO =====
+Tôi muốn phát triển file này liên tục. Nếu tôi chỉ gửi file HTML mà không dặn gì thêm, hãy làm một vòng:
+1. Đọc lời nhắn này, NHẬT KÝ và VIỆC TIẾP THEO bên dưới, rồi đọc mã liên quan.
+2. Làm VIỆC TIẾP THEO: khai thác hết tiềm năng của tính năng đó và tối ưu giao diện quanh nó (ưu tiên điện thoại).
+3. Cho tôi THẤY RÕ thay đổi khi test: cập nhật WHATS_NEW (bảng "Có gì mới" trong app), ghi phiên bản mới,
+   nêu nút ở đâu, bấm gì, kết quả mong đợi; làm nổi bật chỗ mới. Nổi bật nhưng đúng sự thật: không nói quá,
+   không làm hiệu ứng giả, chưa chạy thử thì nói rõ.
+4. Giữ nguyên tính năng và dữ liệu cũ (dự án, bản tự lưu). Hỏi tôi trước nếu phải bỏ tính năng,
+   đổi định dạng dữ liệu hoặc gửi dữ liệu ra ngoài.
+5. Cuối vòng: ghi NHẬT KÝ, tự đặt VIỆC TIẾP THEO (cụ thể, vừa một vòng), giữ lại lời nhắn này, trả file cho tôi.
+
+TIẾT KIỆM TOKEN: tìm (grep) và chỉ đọc đoạn mã liên quan, sửa đúng chỗ, không viết lại cả file, trả lời ngắn.
+
+NHẬT KÝ
+- v1: tự lưu + khôi phục, hoàn tác khóa/điểm rung/shape key, tô mượt hơn, đỡ nóng máy, khóa phiên bản thư viện.
+      (Mới kiểm tra cú pháp, chưa chạy thử trên trình duyệt.)
+- v2: mốc khóa ◆ trên thanh tua (chạm, kéo), chép/dán khóa, hoàn tác được.
+      (Mới kiểm tra cú pháp, chưa chạy thử trên trình duyệt.)
+- v3: lật dáng trái/phải (dáng đang đứng, khóa đã chép). Chưa chạy thử trên trình duyệt.
+- v4: kéo cổ tay/cổ chân bằng IK hai đốt, hoàn tác được. Mới kiểm tra cú pháp, chưa chạy thử.
+- v5: lật cả biểu cảm trái/phải và vị trí xương IK; nút lật riêng ở bảng Biểu cảm; khóa thêm trường ikp (tùy chọn).
+      Đã kiểm tra cú pháp và thử riêng hàm ghép cặp; chưa chạy thử trên trình duyệt.
+
+- v6: lệch nhịp + quán tính (khung "✨ Lệch nhịp & quán tính", trường lag trong bản tự lưu).
+      Mới kiểm tra cú pháp, chưa chạy thử trên trình duyệt.
+
+- v7: spline Catmull-Rom + đường cong Bezier theo đoạn/xương (trường bz trong khóa, spline trong bản tự lưu).
+      Thử riêng phần toán; chưa chạy thử trên trình duyệt.
+
+- v10: Graph Editor cảm ứng (chụm X/Y, nhân đôi, chọn thêm, khóa hướng, bắt khung, nhập số, kéo nhóm),
+      vẽ lại nhẹ hơn; sửa tràn thanh trên và thanh khóa đè bảng. Mới kiểm tra cú pháp và bố cục, chưa thử với mô hình.
+
+- v11: sửa ghi giao diện mỗi khung hình (syncLag) gây quét lại bảng liên tục. Chờ đo FPS trên máy thật.
+
+- v12: vệt quỹ đạo + bóng mờ khung xương, chạm vệt để nhảy khung (.vmd). Mới kiểm tra cú pháp, chưa chạy thử.
+
+VIỆC TIẾP THEO: thử v12 trên điện thoại và báo lỗi; kiểm tra phần khóa/Graph Editor (TL đang là hàm rỗng); rồi làm v9.
+
+YÊU CẦU CỦA CHỦ DỰ ÁN (từ v6)
+Mỗi vòng làm MỘT mục trong LỘ TRÌNH, chi tiết, tỉ mỉ, đến mức người dùng thấy rõ bước tiến lớn.
+Không lấy việc sửa lỗi vặt làm nội dung chính của vòng (lỗi chủ dự án báo vẫn sửa trước).
+
+LỘ TRÌNH DIỄN HOẠT (làm lần lượt, mục đầu là VIỆC TIẾP THEO)
+v8. Bóng mờ trước/sau và vệt quỹ đạo tay, chân, đầu; chạm điểm trên vệt để nhảy tới khung đó.
+v9. Khóa chân chống trượt và điểm nhìn cho đầu, mắt (kéo mục tiêu trên màn hình).
+v10. Lớp chuyển động: thở, chớp mắt, biểu cảm chồng lên điệu chính, mỗi lớp bật tắt và chỉnh độ mạnh.
+v11. File dáng/chuyển động kèm IK, biểu cảm, lag (đổi định dạng: hỏi trước).
+
+HÀNG CHỜ
+- Bóng đổ và viền nét chạy theo phần mềm, phần rung.
+- Thanh tua và tốc độ điều khiển hoạt ảnh FBX/GLB.
+- Tự dịch tên: mặc định tắt (đang gửi tên xương lên Google).
+- Xuất GLB kèm biểu cảm, chuyển động, độ rung.
+- Gom giao diện thành 3 chế độ: Dựng cảnh, Diễn hoạt, Xuất.
+- Quay video WebM/MP4.
+- Tách mã thành các phần rõ ràng, bỏ việc ghi đè hàm nhiều lớp.
+-->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MMD Studio</title><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><link rel="stylesheet" href="css/01.css"></head><body>
+<header>
+<button class="mb" data-menu="mFile">Tệp</button><button class="mb" data-menu="mEdit">Sửa</button><button class="mb" data-menu="mView">Xem</button><button class="mb" data-menu="mAdd">Thêm</button><span class="grow"></span>
+<button id="undo" class="ib" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" class="ib" title="Làm lại (Ctrl+Shift+Z)" aria-label="Làm lại" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button id="panelBtn" class="ib" aria-label="Bảng thuộc tính"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM15 4v16"/></svg></button></header>
+<div id="mFile" class="drop" hidden><label class="file">Mở mô hình (FBX, OBJ, GLB, PMX, ZIP, RAR…)<input id="files" type="file" multiple></label><label class="file">Mở thư mục mô hình<input id="dir" type="file" webkitdirectory multiple></label><hr><label class="file">Mở dáng<input id="poseFile" type="file" accept=".json"></label><button id="save">Lưu dáng</button><hr><button id="glb">Xuất GLB (Ctrl+E)</button><button id="shot">Render ảnh</button></div>
+<div id="mEdit" class="drop" hidden><button data-click="undo">Hoàn tác (Ctrl+Z)</button><button data-click="redo">Làm lại (Ctrl+Shift+Z)</button><hr><button id="reset">Dáng gốc</button></div>
+<div id="mView" class="drop" hidden><button data-view="front">Trước (1)</button><button data-view="side">Cạnh (3)</button><button data-view="top">Trên (7)</button><button id="view">Vừa khung hình</button><button id="ortho">Trực giao (5)</button><hr><label class="file">Ảnh nền<input id="backImg" type="file" accept="image/*"></label><button id="backOff">Bỏ nền</button></div>
+<div id="mAdd" class="drop" hidden><button id="ball">Quả cầu thử</button><button data-click="files">Mô hình từ file…</button></div>
+<div id="vhead"><select id="mode" aria-label="Chế độ"><option value="object">Chế độ đối tượng</option><option value="pose">Tạo dáng</option><option value="soft">Chạm và lắc</option><option value="paint">Tô vùng mềm</option></select>
+<select id="shade" aria-label="Kiểu hiển thị"><option value="tex">Vật liệu</option><option value="solid">Khối đặc</option><option value="wire">Khung dây</option></select><select id="models" aria-label="Mô hình trong file" hidden></select></div>
+<div id="stage"><canvas id="c"></canvas><div id="stats"></div><div id="joints"></div><button id="dot" aria-label="Kéo để di chuyển" hidden></button>
+<nav id="tools"><button data-tool="" class="on" title="Chọn (Q)" aria-label="Chọn (Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 9h-6l-2 7z"/></svg><span>Chọn (Q)</span></button><button data-tool="position" title="Di chuyển (G)" aria-label="Di chuyển (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>Di chuyển (G)</span></button><button data-tool="rotation" title="Xoay (R)" aria-label="Xoay (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></svg><span>Xoay (R)</span></button><button data-tool="scale" title="Co giãn (S)" aria-label="Co giãn (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h7v-7H4zM11 13l9-9M14 4h6v6"/></svg><span>Co giãn (S)</span></button><i class="gap"></i><button id="boneTool" title="Tạo dáng xương" aria-label="Tạo dáng xương"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l8-8"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg><span>Tạo dáng xương</span></button><button id="softTool" title="Chạm và lắc (T)" aria-label="Chạm và lắc (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V5a2 2 0 0 1 4 0v6l5 1.5a2 2 0 0 1 1.4 2.3L18 21h-7l-5-6 1.5-1.5L9 15"/></svg><span>Chạm và lắc (T)</span></button><button id="paintTool" title="Tô vùng mềm (B)" aria-label="Tô vùng mềm (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9M11 13l-3-1-3 3c0 3-1 4-2 5 4 1 8 0 9-3l1-2z"/></svg><span>Tô vùng mềm (B)</span></button></nav>
+<div id="nav"><svg id="axis" viewBox="-42 -42 84 84" aria-label="Hướng nhìn"></svg><button id="zin" aria-label="Phóng to"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button><button id="zout" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7 10h6"/></svg></button><button id="hand" title="Dời góc nhìn (H)" aria-label="Dời góc nhìn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v7V8a1.5 1.5 0 0 1 3 0v7c0 4-3 6-6 6s-4-1-7-6l-2-3c1-2 3-1 4 1"/></svg></button><button id="fingers" title="Hiện khớp ngón tay" aria-label="Khớp ngón tay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 9l3 11h6l3-11M12 7v7"/></svg></button></div>
+<div id="msg" role="status">Vào Tệp › Mở mô hình.</div></div>
+<aside><button id="grip" aria-label="Đổi cỡ bảng"></button><div id="outliner"></div>
+<div id="props"><nav id="tabs"><button data-tab="obj" title="Đối tượng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>Đối tượng</span></button><button data-tab="bone" title="Xương"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l8-8"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg><span>Tạo dáng</span></button><button data-tab="face" title="Biểu cảm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/></svg><span>Biểu cảm</span></button><button data-tab="soft" title="Silicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/></svg><span>Silicon</span></button><button data-tab="world" title="Cảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18"/></svg><span>Cảnh</span></button><button data-tab="gfx" title="Đồ họa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg><span>Đồ họa</span></button></nav>
+<div id="panes"><section id="t-obj" class="on"><h3>Đối tượng</h3><select id="objs" aria-label="Đối tượng đang chọn" hidden></select><div id="xf"></div><div id="acts"></div></section>
+<section id="t-bone"><h3>Tạo dáng</h3><p>Chạm vào tay, chân, đầu, thân ngay trên mô hình rồi kéo vòng để xoay. Kéo chấm vàng để kéo cả tay, chân.</p><select id="bone" aria-label="Xương"></select><div id="pose"></div></section>
+<section id="t-face"><h3>Biểu cảm</h3><div id="morphs"></div></section>
+<section id="t-soft"><h3>Silicon</h3><label>Độ mềm<input id="soft" type="range" max="100" value="60"></label><label>Độ nảy<input id="bounce" type="range" max="100" value="60"></label><label>Cỡ vùng<input id="rad" type="range" min="10" max="90" value="40"></label><button id="clear">Xóa vùng đã tô</button></section>
+<section id="t-world"><h3>Cảnh</h3><label>Đèn<input id="sun" type="range" min="0" max="2" step=".05" value=".7"></label><label>Hướng đèn<input id="angle" type="range" min="-3.14" max="3.14" step=".05" value="0.5"></label><label>Nền<input id="bg" type="color" value="#393939"></label><label>Lưới sàn<input id="floor" type="checkbox" checked></label><label>Tự xoay<input id="spin" type="checkbox"></label></section>
+<section id="t-gfx"><h3>Đồ họa</h3><select id="quality" aria-label="Đồ họa"><option value="high">Đẹp</option><option value="mid" selected>Vừa</option><option value="low">Nhẹ</option></select></section></div></div></aside>
+<div id="time"><button id="stop" aria-label="Về đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M19 4L9 12l10 8z"/></svg></button><button id="play">Phát</button><span id="frameNo">0</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Khung hình"><select id="rate" aria-label="Tốc độ"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<footer>Kéo: xoay góc nhìn · Chuột phải / giữ: menu · G R S: di chuyển, xoay, co giãn · Ctrl+Z: hoàn tác · Ctrl+Shift+Z: làm lại</footer>
+<div id="menu" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@9.40.0/babylon.js" crossorigin="anonymous"></script>
+<script src="https://www.unpkg.com/babylon-mmd@1.3.0/umd/babylon.mmd.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs-serializers@9.40.0/babylonjs.serializers.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.40.0/babylonjs.loaders.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/01-loi-chinh.js"></script>
+<script src="js/02-vat-ly.js"></script>
+<script src="js/03-chuyen-dong-phu.js"></script>
+<script src="js/04-ten-tieng-viet.js"></script>
+<script src="js/05-thanh-khoa-rong.js"></script>
+<script src="js/06-du-an.js"></script>
+<script src="js/07-tu-luu.js"></script>
+<script src="js/08-co-gi-moi.js"></script>
+<link rel="stylesheet" href="css/02.css">
+<script src="js/09-giao-dien-gon.js"></script>
+<link rel="stylesheet" href="css/03.css">
+<script src="js/10-phan.js"></script>
+<link rel="stylesheet" href="css/04.css">
+<script src="js/11-cham-chon.js"></script>
+<link rel="stylesheet" href="css/05.css">
+<div id="fbar"><p>Kéo trên mày, từng mắt, miệng. Kéo về chỗ cũ là trả lại bình thường.</p><button id="fclr">Xoá biểu cảm</button><button id="fend">Xong</button></div>
+<script src="js/12-bieu-cam.js"></script>
+<script src="js/13-mua-roi.js"></script>
+<script src="js/99-vet-bong-mo.js"></script>
+</body></html>
