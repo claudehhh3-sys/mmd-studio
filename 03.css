@@ -1,0 +1,21 @@
+
+/* ===== Giao diện dễ dùng ===== */
+#vhead{flex-wrap:wrap;overflow:visible;row-gap:3px}#mode{display:none}
+#modes{display:flex;gap:2px;flex:1 1 300px}#modes button{flex:1;min-height:var(--h);padding:2px 4px}#modes .on{background:var(--on)}
+#hint{flex-basis:100%;white-space:normal;color:var(--dim);font-size:11px}
+#tools button{width:58px!important;height:46px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#tools span{display:block!important;font-size:10px;line-height:1.1}#tools svg{width:18px;height:18px}#msg{left:72px}
+#props{display:flex!important;flex-direction:column}#panes{flex:1;min-height:0}
+#tabs{display:grid!important;grid-template-columns:repeat(3,1fr);flex:none}
+#tabs button{width:auto!important;height:auto!important;min-height:38px;display:flex;flex-direction:column;align-items:center}
+#tabs span{display:block!important;font-size:10px}
+.tabhelp{margin:6px 0;color:var(--dim);font-size:11px}
+#start{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(230px,60%);display:grid;gap:8px;text-align:center}
+#start[hidden]{display:none}#start button{min-height:44px;white-space:normal}#start .main{background:var(--on);font-weight:600}
+#find{position:fixed;inset:0;z-index:20;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding:max(12px,env(safe-area-inset-top)) 10px}
+#find[hidden]{display:none}#find>div{width:min(460px,100%);max-height:80dvh;display:flex;flex-direction:column;gap:6px;background:var(--head);border-radius:8px;padding:8px}
+#find input{min-height:40px;font-size:16px;background:var(--field);color:var(--ink);border:0;border-radius:6px;padding:0 10px}
+#list{overflow:auto}#list button{display:block;width:100%;text-align:left;padding:7px 8px;margin-bottom:2px;height:auto}#list small{display:block;color:var(--dim)}
+#tip{position:fixed;z-index:30;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#000e;border:1px solid var(--sel);border-radius:6px;padding:6px 10px;pointer-events:none}
+.flash{outline:3px solid var(--sel)!important;outline-offset:2px}
+@media(max-width:860px){header{flex-wrap:wrap}header>*{flex:none}header>.grow{flex:1}}
