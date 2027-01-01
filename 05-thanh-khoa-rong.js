@@ -1,0 +1,1 @@
+window.TL={on:false,frame:0,len:()=>150,setLen(){},go(){},refresh(){}};
