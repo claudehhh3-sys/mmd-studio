@@ -19,7 +19,7 @@ function start(){
   p.blendMode=BABYLON.ParticleSystem.BLENDMODE_STANDARD;
   p.start();return p;
 }
-const box=$('t-world');
+const box=document.createElement('div');box.innerHTML='<b>Mưa</b>';
 const b=box.appendChild(document.createElement('button'));
 b.textContent='Mưa: tắt';b.style.cssText='width:100%;min-height:44px;margin-top:8px';
 b.onclick=()=>{
@@ -30,4 +30,5 @@ const l=box.appendChild(document.createElement('label'));l.textContent='Độ n�
 const r=l.appendChild(document.createElement('input'));
 Object.assign(r,{type:'range',min:200,max:4000,step:100,value:amount});
 r.oninput=()=>{amount=+r.value;if(rain)rain.emitRate=amount};
+$('t-world').append(box); // thẻ có tiêu đề <b> nên không bị mục khác giấu
 }
